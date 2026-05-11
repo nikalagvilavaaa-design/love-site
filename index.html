@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#0d0610;
+      color:white;
+      font-family:Georgia;
+      overflow-x:hidden;
+    }
+
+    .stars{
+      position:fixed;
+      width:100%;
+      height:100%;
+      background-image:radial-gradient(white 1px, transparent 1px);
+      background-size:40px 40px;
+      opacity:0.2;
+      z-index:0;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero{
+      max-width:900px;
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:30px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 50px rgba(255,0,100,0.3);
+    }
+
+    h1{
+      font-size:80px;
+      color:#ffd1dc;
+      text-shadow:0 0 25px hotpink;
+    }
+
+    .subtitle{
+      margin-top:20px;
+      font-size:24px;
+      line-height:1.6;
+      color:#ffdbe8;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:15px 30px;
+      background:linear-gradient(to right,#ff3d77,#ff8fb5);
+      border-radius:999px;
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+    }
+
+    section{
+      padding:80px 20px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .title{
+      text-align:center;
+      font-size:55px;
+      margin-bottom:20px;
+      color:#ffd1dc;
+    }
+
+    .note{
+      text-align:center;
+      max-width:700px;
+      margin:auto;
+      margin-bottom:40px;
+      color:#f4c9d5;
+      font-size:20px;
+      line-height:1.7;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      overflow:hidden;
+      border-radius:25px;
+      position:relative;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .card img{
+      width:100%;
+      height:450px;
+      object-fit:cover;
+      display:block;
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.05);
+    }
+
+    .caption{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      padding:20px;
+      background:linear-gradient(transparent,rgba(0,0,0,0.8));
+      color:white;
+      font-size:18px;
+    }
+
+    .letter{
+      margin:auto;
+      max-width:850px;
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:30px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 50px rgba(255,0,100,0.2);
+    }
+
+    .letter p{
+      font-size:24px;
+      line-height:1.8;
+      margin-bottom:20px;
+      color:#ffe6ef;
+    }
+
+    footer{
+      text-align:center;
+      padding:80px 20px;
+    }
+
+    footer h2{
+      font-size:60px;
+      color:#ffd1dc;
+      text-shadow:0 0 20px hotpink;
+    }
+
+    .music{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:10;
+      border:none;
+      padding:15px 20px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.1);
+      color:white;
+      cursor:pointer;
+      backdrop-filter:blur(10px);
+    }
+
+    @media(max-width:700px){
+      h1{
+        font-size:50px;
+      }
+
+      .title{
+        font-size:40px;
+      }
+
+      .subtitle{
+        font-size:20px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+♪ ჩართე მუსიკა
+</button>
+
+<div class="wrap">
+
+<header>
+
+<div class="hero">
+
+<h1>
+ჩემს სიყვარულს ♥
+</h1>
+
+<p class="subtitle">
+ეს პატარა საიტი შენთვისაა —
+ჩვენი ფოტოებით,
+ჩვენი მომენტებით
+და იმ სიყვარულით,
+რომელიც ყოველდღე უფრო ლამაზი ხდება.
+</p>
+
+<a href="#photos" class="btn">
+ნახე ჩვენი ისტორია ♥
+</a>
+
+</div>
+
+</header>
+
+<section id="photos">
+
+<h2 class="title">
+ჩვენი ლამაზი მომენტები
+</h2>
+
+<p class="note">
+ყველა ფოტო არის ერთი პატარა მოგონება,
+რომელიც ყოველთვის გულში დარჩება.
+</p>
+
+<div class="gallery">
+
+<div class="card">
+<img src="photo1.jpeg">
+<div class="caption">
+ვარდები, ღამე და შენთან ყოფნის ბედნიერება
+</div>
+</div>
+
+<div class="card">
+<img src="photo2.jpeg">
+<div class="caption">
+ქალაქის შუქებში ჩვენი სიყვარული
+</div>
+</div>
+
+<div class="card">
+<img src="photo3.jpeg">
+<div class="caption">
+თოვლში ყველაზე თბილი მომენტი
+</div>
+</div>
+
+<div class="card">
+<img src="photo4.jpeg">
+<div class="caption">
+ყველა შუქზე მეტად შენ ანათებ
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+ჩემი წერილი შენთვის
+</h2>
+
+<div class="letter">
+
+<p>
+ჩემო სიყვარულო,
+შენ ხარ ის ადამიანი,
+ვინც ჩემს ცხოვრებაში სინათლე,
+სიმშვიდე და ნამდვილი ბედნიერება შემოიტანა.
+</p>
+
+<p>
+შენთან ერთად ყოველი დღე განსაკუთრებულია.
+შენი ღიმილი,
+შენი ხმა
+და შენი გვერდით ყოფნა
+ჩემთვის ყველაზე დიდი საჩუქარია.
+</p>
+
+<p>
+მინდა იცოდე,
+რომ ყოველთვის შენს გვერდით ვიქნები ♥
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>
+შენ ხარ ჩემი ცოლი ♥
+</h2>
+
+<p class="note">
+ეს საიტი გაკეთებულია მხოლოდ შენთვის.
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+let audioCtx;
+let isPlaying = false;
+
+function playTone(freq,duration){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.frequency.value = freq;
+  osc.type = "sine";
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  gain.gain.value = 0.05;
+
+  osc.start();
+
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function romanticMusic(){
+
+  if(!isPlaying) return;
+
+  playTone(392,1);
+  setTimeout(()=>playTone(523,1),600);
+  setTimeout(()=>playTone(659,1),1200);
+  setTimeout(()=>playTone(523,1),1800);
+
+  setTimeout(romanticMusic,3000);
+}
+
+function toggleMusic(){
+
+  const btn = document.getElementById("musicBtn");
+
+  if(!audioCtx){
+    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+  }
+
+  isPlaying = !isPlaying;
+
+  if(isPlaying){
+    romanticMusic();
+    btn.innerText = "♪ მუსიკა ჩართულია";
+  }else{
+    btn.innerText = "♪ ჩართე მუსიკა";
+  }
+}
+
+</script>
+
+</body>
+</html>
