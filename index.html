@@ -4,373 +4,199 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For My Love</title>
-
   <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3a1222 0%, #12040b 38%, #050205 100%);
+      color: #fff;
+      font-family: Georgia, 'Times New Roman', serif;
+      overflow-x: hidden;
     }
-
-    body{
-      background:#0d0610;
-      color:white;
-      font-family:Georgia;
-      overflow-x:hidden;
+    .stars, .hearts, .fog { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .stars { background-image: radial-gradient(#fff8 1px, transparent 1px); background-size: 42px 42px; opacity: .25; animation: drift 22s linear infinite; }
+    .fog::before, .fog::after {
+      content: ''; position: absolute; width: 75vw; height: 75vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,160,190,.16), transparent 62%);
+      filter: blur(35px); animation: floatFog 12s ease-in-out infinite alternate;
     }
-
-    .stars{
-      position:fixed;
-      width:100%;
-      height:100%;
-      background-image:radial-gradient(white 1px, transparent 1px);
-      background-size:40px 40px;
-      opacity:0.2;
-      z-index:0;
+    .fog::before { left: -20vw; top: 10vh; }
+    .fog::after { right: -25vw; bottom: -10vh; animation-delay: 3s; }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(42px); } }
+    @keyframes floatFog { from { transform: translate(0,0) scale(1); } to { transform: translate(8vw,-5vh) scale(1.15); } }
+    .heart { position: fixed; bottom: -30px; color: #ff6f9f; opacity: .65; animation: rise linear forwards; text-shadow: 0 0 16px #ff8ab5; }
+    @keyframes rise { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    .wrap { position: relative; z-index: 2; }
+    header { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 32px 18px; }
+    .hero {
+      max-width: 920px; padding: 40px 22px; border: 1px solid rgba(255,255,255,.18);
+      border-radius: 34px; background: rgba(255,255,255,.06); backdrop-filter: blur(14px);
+      box-shadow: 0 0 80px rgba(255,38,105,.22);
     }
-
-    .wrap{
-      position:relative;
-      z-index:2;
-    }
-
-    header{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:20px;
-    }
-
-    .hero{
-      max-width:900px;
-      background:rgba(255,255,255,0.05);
-      padding:40px;
-      border-radius:30px;
-      backdrop-filter:blur(10px);
-      box-shadow:0 0 50px rgba(255,0,100,0.3);
-    }
-
-    h1{
-      font-size:80px;
-      color:#ffd1dc;
-      text-shadow:0 0 25px hotpink;
-    }
-
-    .subtitle{
-      margin-top:20px;
-      font-size:24px;
-      line-height:1.6;
-      color:#ffdbe8;
-    }
-
-    .btn{
-      display:inline-block;
-      margin-top:30px;
-      padding:15px 30px;
-      background:linear-gradient(to right,#ff3d77,#ff8fb5);
-      border-radius:999px;
-      text-decoration:none;
-      color:white;
-      font-weight:bold;
-    }
-
-    section{
-      padding:80px 20px;
-      max-width:1200px;
-      margin:auto;
-    }
-
-    .title{
-      text-align:center;
-      font-size:55px;
-      margin-bottom:20px;
-      color:#ffd1dc;
-    }
-
-    .note{
-      text-align:center;
-      max-width:700px;
-      margin:auto;
-      margin-bottom:40px;
-      color:#f4c9d5;
-      font-size:20px;
-      line-height:1.7;
-    }
-
-    .gallery{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:20px;
-    }
-
-    .card{
-      overflow:hidden;
-      border-radius:25px;
-      position:relative;
-      box-shadow:0 10px 40px rgba(0,0,0,0.5);
-    }
-
-    .card img{
-      width:100%;
-      height:450px;
-      object-fit:cover;
-      display:block;
-      transition:0.5s;
-    }
-
-    .card:hover img{
-      transform:scale(1.05);
-    }
-
-    .caption{
-      position:absolute;
-      bottom:0;
-      width:100%;
-      padding:20px;
-      background:linear-gradient(transparent,rgba(0,0,0,0.8));
-      color:white;
-      font-size:18px;
-    }
-
-    .letter{
-      margin:auto;
-      max-width:850px;
-      background:rgba(255,255,255,0.05);
-      padding:40px;
-      border-radius:30px;
-      backdrop-filter:blur(10px);
-      box-shadow:0 0 50px rgba(255,0,100,0.2);
-    }
-
-    .letter p{
-      font-size:24px;
-      line-height:1.8;
-      margin-bottom:20px;
-      color:#ffe6ef;
-    }
-
-    footer{
-      text-align:center;
-      padding:80px 20px;
-    }
-
-    footer h2{
-      font-size:60px;
-      color:#ffd1dc;
-      text-shadow:0 0 20px hotpink;
-    }
-
-    .music{
-      position:fixed;
-      right:20px;
-      bottom:20px;
-      z-index:10;
-      border:none;
-      padding:15px 20px;
-      border-radius:999px;
-      background:rgba(255,255,255,0.1);
-      color:white;
-      cursor:pointer;
-      backdrop-filter:blur(10px);
-    }
-
-    @media(max-width:700px){
-      h1{
-        font-size:50px;
-      }
-
-      .title{
-        font-size:40px;
-      }
-
-      .subtitle{
-        font-size:20px;
-      }
-    }
-
+    h1 { font-size: clamp(42px, 8vw, 96px); line-height: .95; letter-spacing: -2px; }
+    .glow { color: #ffd1dc; text-shadow: 0 0 25px #ff4c86, 0 0 70px #ff2b6a; }
+    .subtitle { margin: 22px auto 0; max-width: 720px; font-size: clamp(18px, 3vw, 28px); color: #ffe8ef; line-height: 1.6; }
+    .btn { display: inline-block; margin-top: 30px; padding: 15px 26px; border-radius: 999px; color: white; text-decoration: none; font-weight: bold; background: linear-gradient(90deg,#ff3c78,#ff93b8); box-shadow: 0 12px 35px rgba(255,70,130,.35); transition: .25s; }
+    .btn:hover { transform: translateY(-3px) scale(1.03); }
+    section { padding: 70px 18px; max-width: 1180px; margin: auto; }
+    .title { text-align: center; font-size: clamp(30px,5vw,54px); margin-bottom: 18px; color: #ffd9e4; text-shadow: 0 0 24px #ff477f; }
+    .note { text-align: center; max-width: 780px; margin: 0 auto 42px; color: #f8c8d8; font-size: 19px; line-height: 1.7; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card { position: relative; min-height: 380px; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); transform: translateY(30px); opacity: 0; transition: 1s; }
+    .card.show { transform: translateY(0); opacity: 1; }
+    .card:nth-child(2), .card:nth-child(4) { margin-top: 55px; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 1s; }
+    .card:hover img { transform: scale(1.08); }
+    .card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.76)); }
+    .caption { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; font-size: 20px; color: #fff3f6; }
+    .letter { max-width: 850px; margin: auto; padding: 38px; border-radius: 34px; background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 0 70px rgba(255,70,130,.18); }
+    .letter p { font-size: clamp(19px, 2.5vw, 26px); line-height: 1.8; color: #ffe6ee; margin-bottom: 18px; }
+    .timeline { display: grid; gap: 20px; max-width: 820px; margin: auto; }
+    .moment { padding: 24px; border-left: 3px solid #ff6f9f; background: rgba(255,255,255,.06); border-radius: 20px; }
+    .moment h3 { color: #ffd0dc; margin-bottom: 8px; font-size: 24px; }
+    .moment p { color: #f4c9d5; font-size: 18px; line-height: 1.6; }
+    footer { text-align: center; padding: 80px 18px 100px; color: #ffdbe5; }
+    footer h2 { font-size: clamp(34px, 6vw, 72px); text-shadow: 0 0 35px #ff477f; }
+    .music { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: 0; border-radius: 999px; padding: 14px 18px; background: rgba(255,255,255,.12); color: white; backdrop-filter: blur(12px); cursor: pointer; box-shadow: 0 0 28px rgba(255,90,140,.35); }
+    @media (max-width: 900px) { .gallery { grid-template-columns: 1fr 1fr; } .card:nth-child(2), .card:nth-child(4) { margin-top: 0; } }
+    @media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } .card { min-height: 520px; } .letter { padding: 25px; } }
   </style>
 </head>
-
 <body>
+  <div class="stars"></div><div class="fog"></div><div class="hearts" id="hearts"></div>
+  <button class="music" onclick="toggleMusic()" id="musicBtn">♪ ჩართე მუსიკა</button>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <h1><span class="glow">გოსტა გამოვიდა</span></h1>
+        <p class="subtitle">ეს პატარა საიტი შენთვისაა — ჩვენი ფოტოებით, ჩვენი მომენტებით და იმ სიყვარულით, რომელიც ყოველდღე უფრო ლამაზი ხდება.</p>
+        <a href="#photos" class="btn">ნახე ჩვენი ისტორია ♥</a>
+      </div>
+    </header>
 
-<div class="stars"></div>
+    <section id="photos">
+      <h2 class="title">ჩვენი ლამაზი მომენტები</h2>
+      <p class="note">ყველა ფოტო არის ერთი პატარა მოგონება, რომელიც ყოველთვის გულში დარჩება.</p>
+      <div class="gallery">
+        <div class="card"><img src="data:image/webp;base64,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"><div class="caption">ვარდები, ღამე და შენთან ყოფნის ბედნიერება</div></div>
+        <div class="card"><img src="photo2.png"><div class="caption">ქალაქის შუქებში ჩვენი სიყვარული</div></div>
+        <div class="card"><img src="photo3.png"><div class="caption">თოვლში ყველაზე თბილი მომენტი</div></div>
+        <div class="card"><img src="photo4.png"><div class="caption">ყველა შუქზე მეტად შენ ანათებ</div></div>
+      </div>
+    </section>
 
-<button class="music" onclick="toggleMusic()" id="musicBtn">
-♪ ჩართე მუსიკა
-</button>
+    <section>
+      <h2 class="title">ჩემი წერილი შენთვის</h2>
+      <div class="letter">
+        <p>ჩემო სიყვარულო, შენ ხარ ის ადამიანი, ვინც ჩემს ცხოვრებაში სინათლე, სიმშვიდე და ნამდვილი ბედნიერება შემოიტანა.</p>
+        <p>შენთან ერთად ყოველი დღე განსაკუთრებულია. შენი ღიმილი, შენი ხმა და შენი გვერდით ყოფნა ჩემთვის ყველაზე დიდი საჩუქარია.</p>
+        <p>მინდა იცოდე, რომ ყოველთვის შენს გვერდით ვიქნები — სიხარულშიც, რთულ დღეებშიც და ყველა იმ მომენტში, როცა უბრალოდ ჩახუტება დაგჭირდება.</p>
+        <p><b>მიყვარხარ უსაზღვროდ. ♥</b></p>
+      </div>
+    </section>
 
-<div class="wrap">
+    <section>
+      <h2 class="title">ჩვენი ისტორია</h2>
+      <div class="timeline">
+        <div class="moment"><h3>პირველი ღიმილი</h3><p>იყო მომენტი, როცა უბრალოდ შემოგხედე და მივხვდი — შენ განსაკუთრებული ხარ.</p></div>
+        <div class="moment"><h3>ჩვენი მოგონებები</h3><p>ვარდები, თოვლი, ქალაქის განათებები — ეს ყველაფერი იმიტომ არის ლამაზი, რომ შენ ხარ იქ.</p></div>
+        <div class="moment"><h3>ყოველთვის ერთად</h3><p>რაც არ უნდა მოხდეს, მინდა ჩვენი სიყვარული ყოველთვის ასე თბილი და ძლიერი დარჩეს.</p></div>
+      </div>
+    </section>
 
-<header>
-
-<div class="hero">
-
-<h1>
-ჩემს სიყვარულს ♥
-</h1>
-
-<p class="subtitle">
-ეს პატარა საიტი შენთვისაა —
-ჩვენი ფოტოებით,
-ჩვენი მომენტებით
-და იმ სიყვარულით,
-რომელიც ყოველდღე უფრო ლამაზი ხდება.
-</p>
-
-<a href="#photos" class="btn">
-ნახე ჩვენი ისტორია ♥
-</a>
-
-</div>
-
-</header>
-
-<section id="photos">
-
-<h2 class="title">
-ჩვენი ლამაზი მომენტები
-</h2>
-
-<p class="note">
-ყველა ფოტო არის ერთი პატარა მოგონება,
-რომელიც ყოველთვის გულში დარჩება.
-</p>
-
-<div class="gallery">
-
-<div class="card">
-<img src="photo1.jpeg">
-<div class="caption">
-ვარდები, ღამე და შენთან ყოფნის ბედნიერება
-</div>
-</div>
-
-<div class="card">
-<img src="photo2.jpeg">
-<div class="caption">
-ქალაქის შუქებში ჩვენი სიყვარული
-</div>
-</div>
-
-<div class="card">
-<img src="photo3.jpeg">
-<div class="caption">
-თოვლში ყველაზე თბილი მომენტი
-</div>
-</div>
-
-<div class="card">
-<img src="photo4.jpeg">
-<div class="caption">
-ყველა შუქზე მეტად შენ ანათებ
-</div>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2 class="title">
-ჩემი წერილი შენთვის
-</h2>
-
-<div class="letter">
-
-<p>
-ჩემო სიყვარულო,
-შენ ხარ ის ადამიანი,
-ვინც ჩემს ცხოვრებაში სინათლე,
-სიმშვიდე და ნამდვილი ბედნიერება შემოიტანა.
-</p>
-
-<p>
-შენთან ერთად ყოველი დღე განსაკუთრებულია.
-შენი ღიმილი,
-შენი ხმა
-და შენი გვერდით ყოფნა
-ჩემთვის ყველაზე დიდი საჩუქარია.
-</p>
-
-<p>
-მინდა იცოდე,
-რომ ყოველთვის შენს გვერდით ვიქნები ♥
-</p>
-
-</div>
-
-</section>
-
-<footer>
-
-<h2>
-შენ ხარ ჩემი ცოლი ♥
-</h2>
-
-<p class="note">
-ეს საიტი გაკეთებულია მხოლოდ შენთვის.
-</p>
-
-</footer>
-
-</div>
+    <footer>
+      <h2>შენ ხარ ჩემი ცოლი ♥</h2>
+      <p class="note">ეს საიტი გაკეთებულია მხოლოდ შენთვის.</p>
+    </footer>
+  </div>
 
 <script>
+  const hearts = document.getElementById('hearts');
+  function createHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart'; h.textContent = Math.random() > .5 ? '♥' : '♡';
+    h.style.left = Math.random()*100 + 'vw'; h.style.fontSize = (16 + Math.random()*28) + 'px';
+    h.style.animationDuration = (5 + Math.random()*6) + 's';
+    hearts.appendChild(h); setTimeout(()=>h.remove(), 11000);
+  }
+  setInterval(createHeart, 420);
+  const cards = document.querySelectorAll('.card, .moment, .letter');
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); }), {threshold:.18});
+  cards.forEach(c => obs.observe(c));
+  let audioCtx, masterGain, musicTimer, isPlaying = false;
 
-let audioCtx;
-let isPlaying = false;
-
-function playTone(freq,duration){
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-
-  osc.frequency.value = freq;
-  osc.type = "sine";
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  gain.gain.value = 0.05;
-
-  osc.start();
-
-  osc.stop(audioCtx.currentTime + duration);
-}
-
-function romanticMusic(){
-
-  if(!isPlaying) return;
-
-  playTone(392,1);
-  setTimeout(()=>playTone(523,1),600);
-  setTimeout(()=>playTone(659,1),1200);
-  setTimeout(()=>playTone(523,1),1800);
-
-  setTimeout(romanticMusic,3000);
-}
-
-function toggleMusic(){
-
-  const btn = document.getElementById("musicBtn");
-
-  if(!audioCtx){
-    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+  function createReverb(seconds = 3.2, decay = 2.8){
+    const rate = audioCtx.sampleRate;
+    const length = rate * seconds;
+    const impulse = audioCtx.createBuffer(2, length, rate);
+    for(let ch = 0; ch < 2; ch++){
+      const data = impulse.getChannelData(ch);
+      for(let i = 0; i < length; i++){
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+      }
+    }
+    const reverb = audioCtx.createConvolver();
+    reverb.buffer = impulse;
+    return reverb;
   }
 
-  isPlaying = !isPlaying;
-
-  if(isPlaying){
-    romanticMusic();
-    btn.innerText = "♪ მუსიკა ჩართულია";
-  }else{
-    btn.innerText = "♪ ჩართე მუსიკა";
+  let reverb, delay;
+  function playTone(freq, start, duration, type = 'sine', volume = 0.12){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    gain.connect(reverb);
+    gain.connect(delay);
+    osc.start(start);
+    osc.stop(start + duration + 0.2);
   }
-}
 
+  function playChord(notes, start, duration){
+    notes.forEach((f, i) => playTone(f, start + i * 0.015, duration, 'triangle', 0.055));
+  }
+
+  function playRomanticLoop(){
+    if(!isPlaying) return;
+    const n = audioCtx.currentTime;
+    const melody = [392, 440, 523.25, 659.25, 587.33, 523.25, 440, 392, 329.63, 392, 440, 523.25, 587.33, 523.25, 440, 392];
+    melody.forEach((f, i) => playTone(f, n + i * 0.34, 0.72, 'sine', 0.13));
+
+    playChord([261.63, 329.63, 392.00], n, 2.4);
+    playChord([349.23, 440.00, 523.25], n + 2.2, 2.4);
+    playChord([220.00, 329.63, 440.00], n + 4.4, 2.4);
+    playChord([196.00, 293.66, 392.00], n + 6.6, 2.6);
+
+    musicTimer = setTimeout(playRomanticLoop, 8800);
+  }
+
+  function toggleMusic(){
+    const btn = document.getElementById('musicBtn');
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.55;
+      reverb = createReverb();
+      delay = audioCtx.createDelay();
+      const delayGain = audioCtx.createGain();
+      delay.delayTime.value = 0.28;
+      delayGain.gain.value = 0.18;
+      delay.connect(delayGain);
+      delayGain.connect(masterGain);
+      reverb.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+    }
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    isPlaying = !isPlaying;
+    btn.textContent = isPlaying ? '♪ რომანტიული მუსიკა ჩართულია' : '♪ ჩართე მუსიკა';
+    if(isPlaying){ playRomanticLoop(); } else { clearTimeout(musicTimer); }
+  }
 </script>
-
 </body>
 </html>
